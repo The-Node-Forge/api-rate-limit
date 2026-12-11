@@ -130,6 +130,22 @@ app.post('/submit', rateLimitMiddleware(limiterTenReq), (req, res) => {
 app.listen(3000, () => console.log('Server running on port 3000'));
 ```
 
+### 4️⃣ 🔑 Limit by API key or user id
+
+By default requests are limited per `req.ip`. Pass `keyGenerator` to limit by
+anything else, such as an API key or the authenticated user:
+
+```typescript
+import { type Request } from 'express';
+
+app.use(
+  '/api',
+  rateLimitMiddleware(new RateLimiter({ windowMs: 60000, maxRequests: 100 }), {
+    keyGenerator: (req: Request) => req.get('x-api-key') ?? req.ip ?? '',
+  }),
+);
+```
+
 ---
 
 ## ✅ **API Reference**
@@ -155,6 +171,19 @@ isAllowed(userId: string): boolean
 | ------------------- | --------- | --------------------------------------------------------------------------- |
 | `isAllowed(userId)` | `boolean` | Returns `true` if the user is allowed to make a request, otherwise `false`. |
 
+### **rateLimitMiddleware**
+
+```typescript
+rateLimitMiddleware(limiter: RateLimiter, options?: { keyGenerator?: (req) => string });
+```
+
+| Option         | Type              | Description                            |
+| -------------- | ----------------- | -------------------------------------- |
+| `keyGenerator` | `(req) => string` | Key to limit by. Defaults to `req.ip`. |
+
+Works with Express and Express-compatible frameworks; `express` and `@types/express`
+are not required to use `RateLimiter` on its own.
+
 ---
 
 ## 🔒 Security Notes
@@ -170,7 +199,8 @@ isAllowed(userId: string): boolean
 - **Invalid options throw.** `windowMs` must be a positive finite number and
   `maxRequests` a positive integer; otherwise the constructor throws a `RangeError`.
 - **IPv6**: each address is limited separately, so one client with a whole `/64` can
-  use many addresses. Key on an API key or user id where you can.
+  use many addresses. Key on an API key or user id where you can, using
+  `keyGenerator`.
 
 ---
 
