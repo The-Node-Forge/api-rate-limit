@@ -47,6 +47,9 @@ jobs:
       - name: Run Jest tests
         run: npm test -- --coverage
 
+      - name: Verify built package (types and entry points from a packed tarball)
+        run: npm run test:package
+
       - name: Upload Jest test results
         if: always()
         uses: actions/upload-artifact@v7
