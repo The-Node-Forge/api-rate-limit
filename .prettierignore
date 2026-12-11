@@ -1,2 +1,6 @@
 .prettierrc
 tsconfig.json
+docs/build
+docs/.docusaurus
+docs/api
+docs/docs/api
