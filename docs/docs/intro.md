@@ -11,6 +11,7 @@ guides:
 
 - [Installation Guide](./INSTALLATION.md)
 - [Usage Instructions](./USAGE.md)
+
 <!-- - [Configuration](..guides/CONFIGURATION.md) -->
 
 ### 🔧 Developer Guide

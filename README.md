@@ -1,7 +1,7 @@
 <div align="center">
-   
-  # API Rate Limiter 
-  
+
+# API Rate Limiter
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ![Made with TypeScript](https://img.shields.io/badge/Made%20with-TypeScript-007acc)
@@ -13,8 +13,10 @@
 [Live Documentation](https://the-node-forge.github.io/api-rate-limit/)
 
 </div>
- 
-A **simple and efficient API rate limiter** for JavaScript/TypeScript applications. This package helps developers **limit API requests per user**, preventing abuse and excessive usage.
+
+A **simple and efficient API rate limiter** for JavaScript/TypeScript applications.
+This package helps developers **limit API requests per user**, preventing abuse and
+excessive usage.
 
 ## ✨ Features
 
