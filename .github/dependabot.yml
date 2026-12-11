@@ -4,11 +4,52 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    # Majors of dev tooling need coordinated upgrades (e.g. TypeScript, ESLint and
+    # their plugins together); do those deliberately. Runtime dependency majors still open PRs.
+    ignore:
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      - dependency-name: eslint
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'eslint-*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@eslint/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@typescript-eslint/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: globals
+        update-types: ['version-update:semver-major']
+      - dependency-name: prettier
+        update-types: ['version-update:semver-major']
+      - dependency-name: jest
+        update-types: ['version-update:semver-major']
+      - dependency-name: ts-jest
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'typedoc*'
+        update-types: ['version-update:semver-major']
+
   - package-ecosystem: npm
     directory: /docs
     schedule:
-      interval: weekly
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      docs-minor-and-patch:
+        update-types: [minor, patch]
+    # The docs site isn't published to npm; take major upgrades deliberately.
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+
+  # keeps the SHA-pinned actions in .github/workflows current
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
