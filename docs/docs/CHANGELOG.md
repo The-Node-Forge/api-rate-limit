@@ -4,6 +4,15 @@ description: A detailed changelog.
 sidebar_position: 5
 ---
 
+### v1.2.0 - 2026-12-11
+
+- Feature: `rateLimitMiddleware(limiter, { keyGenerator })` limits by any key, such
+  as an API key or user id. Defaults to `req.ip`, as before.
+- Types: the middleware no longer imports types from `express`, so strict TypeScript
+  projects that only use `RateLimiter` no longer fail with `TS2307` when
+  `@types/express` is not installed. Express apps keep full typing; type
+  `keyGenerator`'s `req` as `express.Request` to use Express fields.
+
 ### v1.1.0 - 2026-10-30
 
 - Security: constructor throws `RangeError` on invalid `windowMs`/`maxRequests`
